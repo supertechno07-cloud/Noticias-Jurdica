@@ -1,11 +1,10 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="LEXIUM: actualidad, jurisprudencia y legislación colombiana en un solo lugar."><title>LEXIUM — Inteligencia Jurídica</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LEXIUM — Inteligencia Jurídica</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1013'/%3E%3Ctext x='32' y='45' font-family='Georgia, Playfair Display, serif' font-size='36' font-weight='700' fill='%23c9a35b' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css"></head><body>
-<header><div class="wrap head"><div class="logo">LEXI<i>UM</i></div><nav><a href="#">Inicio</a><a href="#feed">Noticias</a><a href="#juris">Jurisprudencia</a><a href="#leyes">Leyes</a><a href="#analisis">Análisis</a></nav><div class="actions"><a class="circle" href="#q" aria-label="Ir al buscador">⌕</a><button class="circle" id="apiKeyBtn" type="button" aria-label="Configurar claves" title="Configurar claves (Gemini / RSS2JSON)">☆</button></div></div></header>
+<header><div class="wrap head"><div class="logo">LEXI<i>UM</i></div><nav><a href="#">Inicio</a><a href="#feed">Noticias</a><a href="#juris">Jurisprudencia</a><a href="#leyes">Leyes</a><a href="#analisis">Análisis</a></nav><div class="actions"><div class="circle">⌕</div><button class="library-link" id="openLibrary">Mi biblioteca</button><div class="circle" id="apiKeyBtn" title="Configurar claves (Gemini / RSS2JSON)">☆</div></div></div></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">Centro de inteligencia jurídica · Colombia</div><h1>Entiende lo que está pasando en el Derecho.</h1><p class="lead">Actualidad, jurisprudencia y legislación en un solo lugar. Filtra por materia, descubre lo relevante y profundiza en la fuente.</p><div class="date">EDICIÓN · <span id="editionDate"></span></div></div>
-<div class="searchpanel"><small>BUSCAR EN TODO EL UNIVERSO JURÍDICO</small><div class="search"><input id="q" placeholder="Sentencia T-025 de 2004, malversación de fondos 2024…"><button id="searchBtn" type="button">Buscar</button></div>
+<section class="hero"><div><div class="eyebrow">Centro de inteligencia jurídica · Colombia</div><h1>Entiende lo que está pasando en el Derecho.</h1><p class="lead">Actualidad, jurisprudencia y legislación en un solo lugar. Filtra por materia, descubre lo relevante y profundiza en la fuente.</p><div class="date">EDICIÓN · 28 AGOSTO 2026</div></div>
+<div class="searchpanel"><small>BUSCAR EN TODO EL UNIVERSO JURÍDICO</small><div class="search"><input id="q" placeholder="Sentencia T-025 de 2004, malversación de fondos 2024…"><button id="searchBtn">Buscar</button></div>
 <div class="hint">Escribe y verás el feed local filtrarse al instante. Pulsa <b>Buscar</b> (o Enter) para que LEXIUM IA busque en fuentes reales de la web — cortes, entidades y medios — y te devuelva resultados verificables.</div>
 </div></section>
 
@@ -30,16 +29,20 @@
   <div id="searchBody"></div>
 </section>
 
+<section class="library-section hidden" id="librarySection"><div class="sectionhead"><h2>Mi biblioteca</h2><button class="backlink" id="closeLibrary">Cerrar biblioteca</button></div><div id="libraryGrid" class="grid"></div></section>
 </main>
-<footer class="wrap"><span>LEXIUM © 2026</span><span>Inteligencia jurídica · Fuentes verificables</span></footer>
+<footer class="wrap"><span>LEXIUM © 2026 · <strong class="version">LEXIUM v2.0</strong></span><span>Actualidad jurídica · Herramientas de consulta y estudio</span></footer>
 
-<div class="modal" id="modal"><div class="box"><button class="x" id="closeNewsModal" type="button" aria-label="Cerrar">✕</button><div class="tag" id="mc"></div><h2 id="mt"></h2><p id="mb"></p><div class="date" id="ms"></div><a class="sourcebtn" id="ml" target="_blank">ABRIR FUENTE ORIGINAL →</a></div></div>
+<div class="modal" id="modal"><div class="box"><span class="x" onclick="closeM()">✕</span><div class="tag" id="mc"></div><h2 id="mt"></h2><p id="mb"></p><div class="date" id="ms"></div><a class="sourcebtn" id="ml" target="_blank" rel="noopener noreferrer">ABRIR FUENTE ORIGINAL →</a>
+<div class="article-tools"><div class="tag">HERRAMIENTAS JURÍDICAS</div><div class="tool-buttons">
+<button class="toolbtn" data-feature="analysis">Analizar jurídicamente</button><button class="toolbtn" data-feature="jurisprudence">Buscar jurisprudencia</button><button class="toolbtn" data-feature="law">Consultar legislación</button><button class="toolbtn" data-feature="study">Crear preguntas de estudio</button><button class="toolbtn secondary" id="saveArticleBtn">＋ Guardar en mi biblioteca</button></div>
+<div id="featureOutput" class="feature-output" aria-live="polite"></div></div></div></div>
 
 <div class="modal" id="keyModal"><div class="box" style="max-width:420px">
   <span class="x" id="closeKeyModal">✕</span>
   <div class="tag">CONFIGURACIÓN</div>
   <h2 style="font-size:26px;margin:10px 0 6px">Tu clave de Gemini</h2>
-  <p style="font-size:12.5px">Se guarda solo en este navegador (localStorage) — nunca se envía a ningún servidor de LEXIUM. Consíguela gratis en <b style="color:#ddd">aistudio.google.com/apikey</b>.</p>
+  <p style="font-size:12.5px">Se guarda en este navegador. Atención: al usar Gemini, la clave se envía directamente a Google y puede ser visible para quien inspeccione tu navegador. No uses una clave sensible en una web pública; para producción se requiere un backend. Consíguela gratis en <b style="color:#ddd">aistudio.google.com/apikey</b>.</p>
   <div class="search" style="margin-top:14px"><input id="apiKeyInput" placeholder="AIza…" style="font-family:monospace"><button id="saveKeyBtn">Guardar</button></div>
   <div style="margin-top:14px"><span class="backlink" id="clearKeyBtn">Borrar clave guardada</span></div>
   <h2 style="font-size:20px;margin:26px 0 6px;padding-top:18px;border-top:1px solid var(--line)">Clave de RSS2JSON (feed en vivo)</h2>
@@ -47,5 +50,4 @@
   <div class="search" style="margin-top:14px"><input id="rss2jsonKeyInput" placeholder="tu clave de rss2json" style="font-family:monospace"><button id="saveRssKeyBtn">Guardar</button></div>
   <div style="margin-top:14px"><span class="backlink" id="clearRssKeyBtn">Borrar clave guardada</span></div>
 </div></div>
-<script src="noticias.js"></script>
-<script src="script.js"></script></body></html>
+<script src="noticias.js"></script><script src="script.js"></script></body></html>

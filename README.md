@@ -1,36 +1,26 @@
-# LEXIUM — actualización conservando el diseño original
+# LEXIUM v2.0
 
-Esta versión parte del archivo `index (35).html` que compartiste. Se conservó la identidad visual: fondo oscuro, acentos dorados, tipografías, cabecera, buscador, filtros, tarjetas de noticias, panel lateral y modales.
-
-## Archivos
-
-- `index.html`: estructura de la página.
-- `style.css`: estilos originales y pequeños ajustes de accesibilidad.
-- `script.js`: filtros, buscador, carga RSS, Gemini y modales.
-- `noticias.js`: noticias de respaldo incluidas en tu archivo original.
+## Qué cambió
+- Se conserva el diseño original: paleta oscura/dorada, tipografías, tarjetas, filtros, panel de tendencias y buscador.
+- En cada noticia se agregan herramientas funcionales: análisis jurídico, búsqueda de jurisprudencia, consulta de legislación y preguntas de estudio.
+- Biblioteca personal local: permite guardar noticias, abrir su fuente y eliminarlas. Los datos quedan en el navegador mediante localStorage.
+- Pie de página con versión visible: **LEXIUM v2.0**.
+- Los resultados IA incluyen enlaces devueltos por Google Search grounding cuando Gemini los proporciona; si no hay fuentes, se advierte.
+- Mensaje de seguridad actualizado para explicar que la clave Gemini se expone en el navegador.
 
 ## Publicación en GitHub Pages
-
 1. Descarga y descomprime el ZIP.
-2. Copia los cuatro archivos a la carpeta raíz del repositorio, reemplazando los anteriores después de guardar una copia.
-3. Confirma que los nombres sean exactamente `index.html`, `style.css`, `script.js` y `noticias.js`.
-4. Haz commit y espera a que GitHub Pages publique los cambios.
+2. En el repositorio, reemplaza los archivos anteriores por los cinco archivos de esta carpeta: `index.html`, `style.css`, `script.js`, `noticias.js` y `README.md`.
+3. Confirma los cambios en la rama publicada por GitHub Pages.
+4. Recarga la web con Ctrl+F5.
+5. Configura Gemini desde el icono ☆ para activar las herramientas IA.
 
-## Configuración
+## Importante sobre las claves
+La clave de Gemini se guarda en localStorage y las peticiones se realizan desde el navegador. Por tanto, cualquier visitante con acceso al sitio puede inspeccionar y extraer una clave que se configure en ese navegador o que se incluya en el cliente. Para una web pública con usuarios independientes, lo correcto es implementar un backend/serverless y proteger la clave en variables de entorno. No publiques una clave privada en el repositorio.
 
-- El botón de estrella permite configurar una clave de Gemini y una clave de RSS2JSON.
-- Las claves se guardan en `localStorage` del navegador desde el que se configuran.
-- No incluyas claves privadas directamente en el código ni compartas capturas que las muestren.
-- GitHub Pages es alojamiento estático: no puede ocultar una clave usada desde el navegador. Para una versión pública con una clave centralizada, se necesitaría un backend o función serverless.
-
-## Consideraciones sobre las noticias
-
-- El feed intenta cargar noticias desde los RSS definidos en `script.js` y búsquedas de Google News RSS mediante RSS2JSON.
-- La disponibilidad depende de terceros, cuotas, CORS y cambios en las direcciones RSS.
-- Si no se pueden cargar noticias en vivo, se muestran las noticias de respaldo que ya estaban en el HTML que compartiste. Son datos heredados del archivo original y deben verificarse antes de usarse como información actual.
-- La clasificación por palabras clave es orientativa; revisa la categoría de cada noticia.
-- El buscador con Gemini requiere una clave válida y que el modelo/API tenga habilitada la búsqueda fundamentada.
-
-## Nota
-
-No se han inventado nuevas noticias ni se ha cambiado el concepto del sitio. Esta entrega reorganiza el mismo proyecto en archivos separados y añade pequeños ajustes de robustez, accesibilidad y fecha dinámica.
+## Límites conocidos
+- Análisis, jurisprudencia, legislación y preguntas requieren una clave válida de Gemini y están sujetos a cuota, disponibilidad y permisos del modelo.
+- Los enlaces y fuentes que devuelve Gemini deben comprobarse en los sitios oficiales antes de utilizarlos en trabajos o actuaciones jurídicas. La IA puede equivocarse.
+- La biblioteca es local al navegador/dispositivo; no sincroniza entre equipos.
+- El feed RSS depende de los proveedores externos y de RSS2JSON; si fallan, se conserva el feed de respaldo original.
+- El contenido del feed de respaldo heredado del HTML original no se ha certificado como actualidad vigente.
